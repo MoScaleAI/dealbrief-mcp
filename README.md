@@ -12,11 +12,17 @@ The MCP server lets Claude, ChatGPT or any MCP client query that data from your 
 https://api.dealbrief.co.uk/mcp
 ```
 
-Transport: streamable HTTP. The server is read-only. Every call is scoped to the owner of the API key, so your watchlist and briefings are yours alone.
+Transport: streamable HTTP. The server is read-only. Every call is scoped to the signed-in user or the owner of the API key, so your watchlist and briefings are yours alone.
 
 ## Authentication
 
-Send a personal API key as a Bearer token:
+### Sign in (Claude, ChatGPT)
+
+Add `https://api.dealbrief.co.uk/mcp` as a custom connector, choose OAuth, and sign in with your DealBrief email and password when prompted. DealBrief supports OAuth 2.1 with PKCE and dynamic client registration, and publishes protocol metadata at `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server`. Step-by-step guides and example questions: https://dealbrief.co.uk/mcp
+
+### API key
+
+For scripts and clients without OAuth, send a personal API key as a Bearer token:
 
 ```
 Authorization: Bearer dbk_...
@@ -75,8 +81,6 @@ Replace `dbk_...` with your key.
 
 Point the client at `https://api.dealbrief.co.uk/mcp` using streamable HTTP, with the header `Authorization: Bearer <your key>`.
 
-Claude.ai custom connectors and ChatGPT connectors are not documented here. Those clients may expect an OAuth sign-in, and DealBrief currently uses API keys only, so check that your client lets you set a custom Authorization header before relying on it.
-
 ## Example prompts
 
 - "Which owners on my watchlist had a receiver appointed this week?"
@@ -93,6 +97,8 @@ Official open data from HM Land Registry, Companies House, The Gazette and Ordna
 - Distress signals are indicators, not facts. Check the source filing before acting.
 - Valuations are indicative and not a RICS valuation.
 - Each user can hold up to 10 active API keys.
+- Rate limits: 120 requests a minute and 5,000 a day per account, across all keys and connections.
+- OAuth access tokens last 30 minutes and refresh automatically. Sign-in uses email and password; Google-only accounts set a password first.
 
 ## Support
 

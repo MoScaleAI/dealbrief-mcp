@@ -12,8 +12,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer dbk_... personal API key from app.dealbrief.co.uk, Settings, Connect your AI. Needs an active Sourcer, Pro, Team or Fund plan.",
-          "isRequired": true,
+          "description": "Optional. Clients that support OAuth sign in instead and omit this. Otherwise Bearer dbk_... personal API key from app.dealbrief.co.uk, Settings, Connect your AI. Needs an active Sourcer, Pro, Team or Fund plan.",
+          "isRequired": false,
           "isSecret": true
         }
       ]
