@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "uk.co.dealbrief/dealbrief",
+  "title": "DealBrief",
+  "description": "Read-only UK property distress data: insolvency notices matched to land. Paid plans.",
+  "websiteUrl": "https://dealbrief.co.uk",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.dealbrief.co.uk/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer dbk_... personal API key from app.dealbrief.co.uk, Settings, Connect your AI. Needs an active Sourcer, Pro, Team or Fund plan.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
