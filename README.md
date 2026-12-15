@@ -36,7 +36,7 @@ MCP access needs an active paid plan: Sourcer, Pro, Team or Fund. It is not avai
 
 ## Tools
 
-All ten tools are read-only.
+The server has ten tools, all read-only. Two older tool names still work as deprecated aliases (see below).
 
 | Tool | What it does |
 |---|---|
@@ -47,9 +47,18 @@ All ten tools are read-only.
 | `property_detail` | Returns one title in full: ownership, last sale, tenure, planning context, EPC, indicative valuation, flood risk and the owner's distress record. |
 | `valuation_estimate` | Gives an indicative desktop valuation range for a postcode from HM Land Registry sold prices. It is not a RICS valuation. |
 | `tired_landlord_leads` | Lists private-rented homes whose latest EPC is band E, F or G, a signal of landlords facing the 2030 energy efficiency deadline. |
-| `distress_score_explain` | Explains a company's 0 to 100 stress score: the signals, the reasoning and when it was last refreshed. |
-| `scottish_distress_leads` | Ranks Scottish companies holding property under a live standard security (mortgaged subset only). |
+| `owner_event_score_explain` | Explains a company's 0 to 100 stress score: the signals, the reasoning and when it was last refreshed. |
+| `scottish_owner_event_leads` | Ranks Scottish companies holding property under a live standard security (mortgaged subset only). |
 | `briefings_latest` | Returns your most recent DealBrief morning briefings with ranked opportunities and the reasoning behind each. |
+
+### Deprecated aliases
+
+Two tools were renamed. The old names still work, take the same arguments and return the same results, but new setups should use the new names.
+
+| Old name (deprecated) | Use instead |
+|---|---|
+| `distress_score_explain` | `owner_event_score_explain` |
+| `scottish_distress_leads` | `scottish_owner_event_leads` |
 
 ## Setup
 
